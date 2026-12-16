@@ -1,0 +1,39 @@
+{
+  "name": "@liuhange/dsh-doctor",
+  "displayName": {
+    "en": "Plugin Doctor",
+    "zh": "插件体检官"
+  },
+  "tagline": {
+    "en": "Read-only DSH profile scan: package, tool-name and route collisions, out-of-range engines, missing bundle patches and orphaned installs.",
+    "zh": "30 秒找出是哪个插件搞坏了你的 DSH"
+  },
+  "description": {
+    "en": "Read-only DSH profile scan: package, tool-name and route collisions, out-of-range engines, missing bundle patches and orphaned installs. Names the two plugins that fight and which one to drop.",
+    "zh": "只读扫描某个 DSH profile：包名、工具名与路由冲突，engines 越界，缺 bundle patch，孤儿安装。直接点名是哪两个插件在打架、该删掉哪一个，每条结论都带文件与字段证据。"
+  },
+  "tags": [
+    "dsh",
+    "plugin",
+    "conflict",
+    "doctor",
+    "troubleshooting"
+  ],
+  "tools": [
+    "doctor_scan",
+    "doctor_explain_issue",
+    "doctor_plan_fix"
+  ],
+  "commands": [
+    "doc-scan",
+    "doc-fix"
+  ],
+  "install": "dsh plugin --profile web add @liuhange/dsh-doctor",
+  "compat": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0",
+    "node": ">=20",
+    "l5": true
+  },
+  "license": "MIT",
+  "price": 0
+}

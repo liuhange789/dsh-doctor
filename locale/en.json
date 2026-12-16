@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Plugin Doctor",
+    "description": "Read-only DSH profile scan: package, tool-name and route collisions, out-of-range engines, missing bundle patches and orphaned installs. Names the two plugins that fight and which one to drop."
+  }
+}

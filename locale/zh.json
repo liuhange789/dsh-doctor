@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "插件体检官",
+    "description": "只读扫描某个 DSH profile：包名、工具名与路由冲突，engines 越界，缺 bundle patch，孤儿安装。直接点名是哪两个插件在打架、该删掉哪一个，每条结论都带文件与字段证据。"
+  }
+}
