@@ -1,20 +1,38 @@
 name: Release
+
 on:
   push:
     tags:
       - 'v*'
   workflow_dispatch:
+
 permissions:
-  id-token: write
-  contents: read
+  contents: write
+
 jobs:
-  publish:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
-          registry-url: 'https://registry.npmjs.org'
-      - run: npm test
-      - run: npm publish --access public --provenance
+          node-version: 22
+      - name: Test
+        run: npm test
+      - name: Pack
+        run: npm pack --pack-destination dist
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            TAG="v$(node -p "require('./package.json').version")"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "Releasing $TAG"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.tgz --clobber
+          else
+            gh release create "$TAG" dist/*.tgz --title "$TAG" --generate-notes
+          fi
